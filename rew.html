@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Video Widget — Upload / Play / Pause</title>
+  <style>
+    :root{
+      --bg:#f7f8fb;
+      --card:#ffffff;
+      --accent:#0b84ff;
+      --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(11,24,40,0.08);
+      --radius:12px;
+    }
+    body{
+      font-family: Inter, system-ui, Arial, sans-serif;
+      background: var(--bg);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+      margin:0;
+      padding:20px;
+    }
+
+    .video-card{
+      width: 360px;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      box-sizing:border-box;
+    }
+
+    .player-wrap{
+      width:100%;
+      background:#000;
+      border-radius:10px;
+      overflow:hidden;
+      position:relative;
+    }
+
+    video{
+      display:block;
+      width:100%;
+      height: 200px;
+      object-fit:cover;
+      background: #000;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      margin-top:12px;
+      justify-content:space-between;
+      align-items:center;
+    }
+
+    .btn{
+      flex:1;
+      padding:10px 12px;
+      border-radius:8px;
+      border: none;
+      cursor:pointer;
+      font-weight:600;
+      transition:transform .08s ease, box-shadow .08s ease;
+      box-shadow: 0 2px 6px rgba(11,24,40,0.06);
+      background:#eef6ff;
+      color:var(--accent);
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn[disabled], .btn.disabled {
+      opacity:0.5; cursor:not-allowed; transform:none;
+    }
+
+    .btn.play{
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn.pause{
+      background: #fff;
+      color: var(--accent);
+      border: 1px solid rgba(11,132,255,0.12);
+    }
+
+    .small{
+      font-size:12px;
+      color:var(--muted);
+      margin-top:8px;
+      text-align:center;
+    }
+
+    /* Hidden file input */
+    input[type="file"]{ display:none; }
+  </style>
+</head>
+<body>
+
+  <div class="video-card" role="region" aria-label="Video upload and player">
+    <div class="player-wrap">
+      <video id="myVideo"  preload="metadata" aria-label="Video player">
+        <!-- source set dynamically -->
+        Your browser does not support the video tag.
+      </video>
+    </div>
+
+    <div class="controls">
+      <!-- Upload uses label to trigger hidden input -->
+      <label for="fileInput" class="btn upload" id="uploadBtn" style="text-align:center; cursor:pointer;">
+        Upload
+      </label>
+
+      <button class="btn play" id="playBtn" title="Play">Play</button>
+      <button class="btn pause" id="pauseBtn" title="Pause">Pause</button>
+    </div>
+
+    <input type="file" id="fileInput" accept="video/*" />
+
+   
+  </div>
+
+
+  	<script>
+  		
+  			var fileInput = document.getElementById('fileInput');
+  			var video = document.getElementById('myVideo');
+  			var playBtn = document.getElementById('playBtn');
+  			var pauseBtn = document.getElementById('pauseBtn');
+
+  			fileInput.onchange = () =>{
+  				var file = document.getElementById('fileInput').files[0];
+  				var url = URL.createObjectURL(file);
+  				video.src = url;
+  			}
+
+  			playBtn.onclick = () =>{
+  				video.play();
+  			}
+
+  			pauseBtn.onclick = () =>{
+  				video.pause();
+  			}
+
+
+
+  	</script>
+ 
+</body>
+</html>
